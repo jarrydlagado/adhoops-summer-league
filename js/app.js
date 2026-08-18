@@ -318,8 +318,8 @@ async function renderPlayerStats() {
 
     const rowsHtml = ranked
       .map(
-        (p) => `
-        <tr>
+        (p, i) => `
+        <tr${i === 0 ? ' class="stats-highlight"' : ""}>
           <td class="stats-name col-text">${escapeHtml(p.name)}</td>
           <td class="col-text">${escapeHtml(p.team)}</td>
           <td>${p.gp}</td>
@@ -380,8 +380,8 @@ async function renderTeamStats() {
 
     const rowsHtml = ranked
       .map(
-        (t) => `
-        <tr>
+        (t, i) => `
+        <tr${i === 0 ? ' class="stats-highlight"' : ""}>
           <td class="stats-name col-text">${escapeHtml(t.name)}</td>
           <td>${t.ppg.toFixed(1)}</td>
           <td>${t.rpg.toFixed(1)}</td>
