@@ -103,6 +103,63 @@ a {
   color: var(--color-gold);
 }
 
+/* ---------- Nav dropdowns (Men's/Women's League) ---------- */
+.nav-dropdown {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-dropdown-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.nav-dropdown-toggle:hover,
+.nav-dropdown-toggle:focus-visible {
+  color: var(--color-gold);
+}
+
+.nav-dropdown-arrow {
+  color: var(--color-gold);
+  font-size: 0.8rem;
+  transition: transform 0.15s ease;
+}
+
+.nav-dropdown.open .nav-dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  display: none;
+  flex-direction: column;
+  padding-bottom: 0.5rem;
+}
+
+.nav-dropdown.open .nav-dropdown-menu {
+  display: flex;
+}
+
+.nav-dropdown-link {
+  padding: 0.6rem 0 0.6rem 1rem;
+  color: #ddd;
+  font-size: 0.9rem;
+}
+
+.nav-dropdown-link:hover,
+.nav-dropdown-link:focus-visible {
+  color: var(--color-gold);
+}
+
 /* ---------- Main content ---------- */
 main {
   max-width: 900px;
@@ -115,6 +172,7 @@ main {
   border-radius: 8px;
   padding: 1rem;
   margin-bottom: 1rem;
+  scroll-margin-top: 110px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
@@ -467,5 +525,32 @@ main {
   .nav-link {
     border-top: none;
     padding: 0;
+  }
+
+  .nav-dropdown {
+    position: relative;
+    border-top: none;
+  }
+
+  .nav-dropdown-toggle {
+    width: auto;
+    padding: 0;
+  }
+
+  .nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 0;
+    min-width: 180px;
+    background: var(--color-black);
+    border: 1px solid var(--color-gold);
+    border-radius: 8px;
+    padding: 0.4rem 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    z-index: 20;
+  }
+
+  .nav-dropdown-link {
+    padding: 0.5rem 1rem;
   }
 }

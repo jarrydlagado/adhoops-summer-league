@@ -2,13 +2,18 @@
 // Feature modules (teams, rosters, stats, schedule, announcements, photos)
 // hook into the section containers defined in index.html.
 
+// TODO (next step): Men's/Women's sections (#mens-teams, #womens-teams,
+// etc.) each have their own content container (mensTeamsContent,
+// womensTeamsContent, ...) but nothing renders into them yet. Once
+// CONFIG.SHEET_URLS has MensTeams/WomensTeams/etc. entries, wire up
+// render calls for each — likely by parameterizing renderTeams/
+// renderRosters/renderPlayerStats/renderTeamStats/renderSchedule below
+// with a league + container id rather than the single hardcoded ids
+// they currently use.
+
 document.addEventListener("DOMContentLoaded", () => {
   initNav();
-  renderTeams();
-  renderRosters();
-  renderSchedule();
-  renderPlayerStats();
-  renderTeamStats();
+  initNavDropdowns();
   renderAnnouncements();
   renderPhotos();
 });
@@ -20,6 +25,44 @@ function initNav() {
   toggle.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", isOpen);
+  });
+}
+
+function initNavDropdowns() {
+  const dropdowns = document.querySelectorAll(".nav-dropdown");
+
+  const closeDropdown = (dropdown) => {
+    dropdown.classList.remove("open");
+    dropdown.querySelector(".nav-dropdown-toggle").setAttribute("aria-expanded", "false");
+  };
+
+  dropdowns.forEach((dropdown) => {
+    const toggleBtn = dropdown.querySelector(".nav-dropdown-toggle");
+
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = dropdown.classList.contains("open");
+
+      dropdowns.forEach(closeDropdown);
+
+      if (!isOpen) {
+        dropdown.classList.add("open");
+        toggleBtn.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    dropdown.querySelectorAll(".nav-dropdown-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        closeDropdown(dropdown);
+        document.getElementById("siteNav").classList.remove("open");
+        document.getElementById("navToggle").setAttribute("aria-expanded", "false");
+      });
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    dropdowns.forEach((dropdown) => {
+      if (!dropdown.contains(e.target)) closeDropdown(dropdown);
+    });
   });
 }
 

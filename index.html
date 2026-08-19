@@ -19,11 +19,33 @@
     <p class="site-tagline">Lead with love.</p>
     <nav class="site-nav" id="siteNav">
       <a href="#announcements" class="nav-link">Announcements</a>
-      <a href="#teams" class="nav-link">Teams</a>
-      <a href="#rosters" class="nav-link">Rosters</a>
-      <a href="#player-stats" class="nav-link">Player Stats</a>
-      <a href="#team-stats" class="nav-link">Team Stats</a>
-      <a href="#schedule" class="nav-link">Schedule</a>
+
+      <div class="nav-dropdown" id="mensDropdown">
+        <button class="nav-dropdown-toggle" aria-expanded="false" aria-controls="mensDropdownMenu">
+          Men's League <span class="nav-dropdown-arrow">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" id="mensDropdownMenu">
+          <a href="#mens-teams" class="nav-dropdown-link">Teams</a>
+          <a href="#mens-rosters" class="nav-dropdown-link">Rosters</a>
+          <a href="#mens-player-stats" class="nav-dropdown-link">Player Stats</a>
+          <a href="#mens-team-stats" class="nav-dropdown-link">Team Stats</a>
+          <a href="#mens-schedule" class="nav-dropdown-link">Schedule</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown" id="womensDropdown">
+        <button class="nav-dropdown-toggle" aria-expanded="false" aria-controls="womensDropdownMenu">
+          Women's League <span class="nav-dropdown-arrow">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" id="womensDropdownMenu">
+          <a href="#womens-teams" class="nav-dropdown-link">Teams</a>
+          <a href="#womens-rosters" class="nav-dropdown-link">Rosters</a>
+          <a href="#womens-player-stats" class="nav-dropdown-link">Player Stats</a>
+          <a href="#womens-team-stats" class="nav-dropdown-link">Team Stats</a>
+          <a href="#womens-schedule" class="nav-dropdown-link">Schedule</a>
+        </div>
+      </div>
+
       <a href="#photos" class="nav-link">Photos</a>
     </nav>
   </header>
@@ -35,29 +57,54 @@
       <div class="section-content" id="announcementsContent"></div>
     </section>
 
-    <section id="teams" class="page-section">
-      <h2>Teams</h2>
-      <div class="section-content" id="teamsContent"></div>
+    <section id="mens-teams" class="page-section">
+      <h2>Men's Teams</h2>
+      <div class="section-content" id="mensTeamsContent"></div>
     </section>
 
-    <section id="rosters" class="page-section">
-      <h2>Rosters</h2>
-      <div class="section-content" id="rostersContent"></div>
+    <section id="mens-rosters" class="page-section">
+      <h2>Men's Rosters</h2>
+      <div class="section-content" id="mensRostersContent"></div>
     </section>
 
-    <section id="player-stats" class="page-section">
-      <h2>Player Stats</h2>
-      <div class="section-content" id="playerStatsContent"></div>
+    <section id="mens-player-stats" class="page-section">
+      <h2>Men's Player Stats</h2>
+      <div class="section-content" id="mensPlayerStatsContent"></div>
     </section>
 
-    <section id="team-stats" class="page-section">
-      <h2>Team Stats</h2>
-      <div class="section-content" id="teamStatsContent"></div>
+    <section id="mens-team-stats" class="page-section">
+      <h2>Men's Team Stats</h2>
+      <div class="section-content" id="mensTeamStatsContent"></div>
     </section>
 
-    <section id="schedule" class="page-section">
-      <h2>Schedule</h2>
-      <div class="section-content" id="scheduleContent"></div>
+    <section id="mens-schedule" class="page-section">
+      <h2>Men's Schedule</h2>
+      <div class="section-content" id="mensScheduleContent"></div>
+    </section>
+
+    <section id="womens-teams" class="page-section">
+      <h2>Women's Teams</h2>
+      <div class="section-content" id="womensTeamsContent"></div>
+    </section>
+
+    <section id="womens-rosters" class="page-section">
+      <h2>Women's Rosters</h2>
+      <div class="section-content" id="womensRostersContent"></div>
+    </section>
+
+    <section id="womens-player-stats" class="page-section">
+      <h2>Women's Player Stats</h2>
+      <div class="section-content" id="womensPlayerStatsContent"></div>
+    </section>
+
+    <section id="womens-team-stats" class="page-section">
+      <h2>Women's Team Stats</h2>
+      <div class="section-content" id="womensTeamStatsContent"></div>
+    </section>
+
+    <section id="womens-schedule" class="page-section">
+      <h2>Women's Schedule</h2>
+      <div class="section-content" id="womensScheduleContent"></div>
     </section>
 
     <section id="photos" class="page-section">
